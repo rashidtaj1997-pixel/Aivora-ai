@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Aivora AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#101827;color:white;
+ min-height:100vh;padding:20px;
+}
+.container{max-width:750px;margin:auto}
+header{text-align:center;padding:30px 10px}
+.logo{font-size:42px;font-weight:bold;color:#70b7ff}
+header p{color:#b7c4d6}
+.card{
+ background:#1c293b;padding:22px;
+ border-radius:18px;margin:15px 0;
+ border:1px solid #35445a;
+}
+label{display:block;margin:15px 0 8px}
+select,textarea{
+ width:100%;padding:14px;border-radius:10px;
+ border:1px solid #53647b;background:#101827;
+ color:white;font-size:16px;
+}
+textarea{height:125px;resize:vertical}
+button{
+ width:100%;padding:15px;border:0;
+ border-radius:10px;background:#3185ed;
+ color:white;font-size:17px;font-weight:bold;
+ margin-top:18px;cursor:pointer;
+}
+button:active{opacity:.8}
+#result{
+ white-space:pre-wrap;line-height:2;
+ color:#dceaff;min-height:45px;
+}
+.small{text-align:center;color:#94a5bc;font-size:12px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+ <div class="logo">Aivora AI</div>
+ <h2>آپ کا ذاتی مشورہ اسسٹنٹ</h2>
+ <p>سوچیں، سوال کریں اور بہتر فیصلہ کریں۔</p>
+</header>
+
+<div class="card">
+ <h3>آپ کو کس معاملے میں مشورہ چاہیے؟</h3>
+
+ <label>موضوع منتخب کریں</label>
+ <select id="category">
+  <option value="general">عام مشورہ</option>
+  <option value="business">کاروبار</option>
+  <option value="education">تعلیم</option>
+  <option value="career">نوکری اور کیریئر</option>
+  <option value="technology">ٹیکنالوجی</option>
+  <option value="daily">روزمرہ زندگی</option>
+ </select>
+
+ <label>اپنا سوال لکھیں</label>
+ <textarea id="question" placeholder="یہاں اپنا سوال لکھیں..."></textarea>
+
+ <button onclick="getAdvice()">مشورہ حاصل کریں</button>
+</div>
+
+<div class="card">
+ <h3>آپ کے لیے مشورہ</h3>
+ <div id="result">آپ کا مشورہ یہاں ظاہر ہوگا۔</div>
+</div>
+
+<p class="small">Aivora AI © 2026 | Your Smart Advice Assistant</p>
+</div>
+
+<script>
+function getAdvice(){
+ const q=document.getElementById("question").value.trim();
+ const c=document.getElementById("category").value;
+ const result=document.getElementById("result");
+
+ if(!q){
+  result.textContent="براہ کرم پہلے اپنا سوال لکھیں۔";
+  return;
+ }
+
+ const tips={
+ general:"اپنے مسئلے کو چھوٹے حصوں میں تقسیم کریں۔ تمام ممکنہ راستوں کے فائدے اور نقصانات لکھیں، پھر سوچ سمجھ کر فیصلہ کریں۔",
+ business:"کاروبار شروع کرنے سے پہلے مارکیٹ کی تحقیق کریں، اخراجات اور ممکنہ آمدنی کا حساب لگائیں اور چھوٹے پیمانے سے آغاز کریں۔",
+ education:"روزانہ پڑھائی کا ایک واضح ہدف بنائیں۔ مشکل موضوعات کو چھوٹے حصوں میں تقسیم کرکے باقاعدگی سے مشق کریں۔",
+ career:"اپنی مہارتوں کی فہرست بنائیں، نئی مہارتیں سیکھیں اور اپنے تجربے کے مطابق مواقع تلاش کریں۔",
+ technology:"اپنی ضرورت واضح کریں، قابل اعتماد ٹیکنالوجی منتخب کریں اور کسی بھی ایپ یا سروس کی پرائیویسی اور سکیورٹی ضرور دیکھیں۔",
+ daily:"جلد بازی سے بچیں، ترجیحات طے کریں اور مسئلے کے حل کے لیے ایک وقت میں ایک قدم اٹھائیں۔"
+ };
+
+ result.textContent="آپ کا سوال: "+q+
+ "\n\nابتدائی رہنمائی:\n"+tips[c]+
+ "\n\nنوٹ: یہ ابتدائی خودکار رہنمائی ہے، حقیقی AI سے تیار کردہ جواب نہیں۔";
+}
+</script>
+</body>
+</html>
